@@ -124,7 +124,9 @@ version_h = vcs_tag(input : 'src/version.h.in',
                     command: vcs_tagger)
 
 # Includes
-mavlink_inc = include_directories('modules/mavlink_c_library_v2/ardupilotmega')
+mavlink_sdk_root = '../../api/sdk/c/mavlink'
+mavlink_dialect = 'rogue_one_base'
+mavlink_inc = include_directories(join_paths(mavlink_sdk_root, mavlink_dialect))
 src_inc = include_directories('src')
 
 # Additonal data to be installed
